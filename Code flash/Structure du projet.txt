@@ -1,0 +1,20 @@
+bitwise-api/
+├── run.py
+├── requirements.txt
+├── .env
+└── app/
+    ├── __init__.py
+    ├── config.py
+    ├── extensions.py
+    ├── models.py
+    ├── utils/
+    │   └── audit.py
+    └── admin/
+        └── routes/
+            ├── auth.py
+            ├── clients.py
+            ├── transactions.py
+            ├── credits.py
+            ├── codes.py
+            ├── audit.py
+            └── dashboard.py

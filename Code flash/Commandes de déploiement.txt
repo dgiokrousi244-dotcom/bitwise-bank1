@@ -1,0 +1,20 @@
+# 1. Installer
+pip install -r requirements.txt
+
+# 2. Configurer
+cp .env.example .env
+# Éditer .env avec tes secrets
+
+# 3. Initialiser DB
+flask --app run:init-db init-db
+
+# 4. Créer 1er admin
+curl -X POST http://localhost:5000/api/admin/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@bitwise.bank","password":"SecurePass123!","full_name":"Super Admin"}'
+
+# 5. Lancer en dev
+python run.py
+
+# 6. Lancer en prod (Gunicorn)
+gunicorn -w 4 -b 0.0.0.0:$PORT run:app
